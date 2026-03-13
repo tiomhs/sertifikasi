@@ -1,0 +1,10 @@
+<?php 
+
+interface DatabaseInterface {
+    public function query(string $query): void;
+    public function bind(string $param, $value, ?int $type = null): void;
+    public function execute(): bool;
+    public function resultSet(): array;
+    public function singleSet(): mixed;
+    public function rowCount(): int;
+}

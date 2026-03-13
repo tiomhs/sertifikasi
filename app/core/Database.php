@@ -1,6 +1,6 @@
 <?php 
 
-class Database {
+class Database implements DatabaseInterface {
     protected $host = DB_HOST;
     protected $user = DB_USER;
     protected $pass = DB_PASS;

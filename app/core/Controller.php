@@ -11,4 +11,14 @@ class Controller {
         require_once "../app/Models/" . $model . ".php";
         return new $model;
     }
+
+    /**
+     * Implementasi Konsep Overloading di PHP
+     * Menggunakan Magic Method __call jika controller memanggil method
+     * yang tidak tersedia/tidak terdefinisi.
+     */
+    public function __call(string $name, array $arguments)
+    {
+        die("Error (Overloading): Method '$name' tidak ditemukan pada Controller ini.");
+    }
 }

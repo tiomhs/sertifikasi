@@ -15,7 +15,7 @@
     <meta name="description" content="">
     <meta name="author" content="">
 
-    <title>SB Admin 2 || <?= $data['judul']; ?></title>
+    <title><?= $data['judul']; ?></title>
 
     <!-- Custom fonts for this template-->
     <link href="<?= BASEURL ?>/vendor/fontawesome-free/css/all.min.css" rel="stylesheet" type="text/css">
@@ -46,13 +46,6 @@
 
             <!-- Divider -->
             <hr class="sidebar-divider my-0">
-
-            <!-- Nav Item - Dashboard -->
-            <li class="nav-item">
-                <a class="nav-link" href="<?= ($_SESSION['role'] == 2) ? BASEURL : '/pembayaran_spp2/public/admin/index' ; ?>">
-                    <i class="fas fa-fw fa-tachometer-alt"></i>
-                    <span>Dashboard</span></a>
-            </li>
 
             <div class="admin petugas <?= ($_SESSION['role'] !== 0) ? 'd-none' : '' ; ?>">
 

@@ -3,12 +3,23 @@
 namespace App\Core;
 
 
+/**
+ * Kelas App
+ * Kelas utama yang menangani routing pada framework MVC ini.
+ * Memproses URL dan memanggil controller serta method yang sesuai.
+ * 
+ * @package App\Core
+ */
 class App {
 
     private $controller = 'Home';
     private $method = 'index';
     private $params = [];
 
+    /**
+     * Konstruktor App
+     * Menginisialisasi routing berdasarkan URL yang diterima.
+     */
     public function __construct()
     {
         $url = $this->parseURL();
@@ -48,6 +59,12 @@ class App {
 
     }
 
+    /**
+     * Memproses URL dari $_GET['url']
+     * Membersihkan dan memecah URL menjadi array.
+     * 
+     * @return array|null Array yang berisi komponen URL atau null jika tidak ada
+     */
     public function parseURL()
     {
         if (isset($_GET['url'])) {

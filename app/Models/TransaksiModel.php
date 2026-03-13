@@ -5,6 +5,12 @@ namespace App\Models;
 use App\Core\Database;
 
 
+/**
+ * Kelas TransaksiModel
+ * Menangani akses data tabel transaksi pada database.
+ * 
+ * @package App\Models
+ */
 class TransaksiModel {
     private $db;
 

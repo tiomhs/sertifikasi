@@ -5,6 +5,12 @@ namespace App\Models;
 use App\Core\Database;
 
 
+/**
+ * Kelas SiswaModel
+ * Menangani akses data tabel siswa pada database.
+ * 
+ * @package App\Models
+ */
 class SiswaModel {
     protected $db;
 

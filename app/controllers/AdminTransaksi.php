@@ -6,6 +6,12 @@ use App\Core\Controller;
 use App\Core\Flasher;
 
 
+/**
+ * Kelas AdminTransaksi
+ * Menangani logika bisnis transaksi pembayaran SPP.
+ * 
+ * @package App\Controllers
+ */
 class AdminTransaksi extends Controller {
     public function index()
     {
@@ -97,6 +103,13 @@ class AdminTransaksi extends Controller {
 
         $this->view('admin/admin_transaksi/cetakLaporan', $data);
     }
+    /**
+     * Meng-generate struk pembayaran dalam format PDF.
+     * Menggunakan library eksternal FPDF.
+     * 
+     * @param int $id ID Siswa
+     * @return void
+     */
     public function cetak(int $id)
     {
 

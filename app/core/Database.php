@@ -6,6 +6,13 @@ namespace App\Core;
 use PDO;
 use Exception;
 
+/**
+ * Kelas Database
+ * Menangani koneksi ke database menggunakan PDO.
+ * Mengimplementasikan Singleton Pattern dan DatabaseInterface.
+ * 
+ * @package App\Core
+ */
 class Database implements DatabaseInterface {
     protected $host = DB_HOST;
     protected $user = DB_USER;
@@ -36,6 +43,11 @@ class Database implements DatabaseInterface {
     }
 
     // Method to get the instance (Singleton Pattern)
+    /**
+     * Mendapatkan instance Singleton dari kelas Database.
+     * 
+     * @return Database
+     */
     public static function getInstance(): Database
     {
         if (self::$instance === null) {
@@ -48,6 +60,12 @@ class Database implements DatabaseInterface {
     private function __clone() {}
     public function __wakeup() {}
 
+    /**
+     * Menyiapkan query SQL.
+     * 
+     * @param string $query Query SQL
+     * @return void
+     */
     public function query(string $query): void
     {
         $this->stmt = $this->dbh->prepare($query);

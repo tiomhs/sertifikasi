@@ -3,7 +3,21 @@
 namespace App\Core;
 
 
+/**
+ * Kelas Flasher
+ * Menangani pemberian pesan flash (notifikasi sementara) menggunakan sesi.
+ * 
+ * @package App\Core
+ */
 class Flasher{
+    /**
+     * Mengatur pesan flash.
+     * 
+     * @param string $pesan Isi pesan
+     * @param string $action Aksi (e.g., 'ditambahkan')
+     * @param string $type Tipe (e.g., 'success')
+     * @return void
+     */
     public static function setFlash($pesan, $action, $type){
         $_SESSION['flash'] = [
             'pesan' => $pesan,
@@ -12,6 +26,11 @@ class Flasher{
         ];
     }
 
+    /**
+     * Menampilkan pesan flash jika ada.
+     * 
+     * @return void
+     */
     public static function flash(){
         if(isset($_SESSION['flash'])){
             echo '

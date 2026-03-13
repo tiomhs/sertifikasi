@@ -6,4 +6,4 @@ if(!session_id()){
 
 require_once "../app/init.php";
 
-$app = new App;
+$app = new \App\Core\App;

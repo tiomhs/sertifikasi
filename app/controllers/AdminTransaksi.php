@@ -97,4 +97,73 @@ class AdminTransaksi extends Controller {
 
         $this->view('admin/admin_transaksi/cetakLaporan', $data);
     }
+    public function cetak(int $id)
+    {
+
+        // 1. Definisikan lokasi folder font FPDF SECARA ABSOLUT
+        // Sesuaikan ini dengan letak folder 'font' yang ada di dalam folder fpdf Anda
+        define('FPDF_FONTPATH', dirname(__DIR__) . '/Vendor/fpdf/font/');
+
+        // 2. Load library FPDF
+        require_once '../app/Vendor/fpdf/fpdf.php';
+        
+        $siswa = $this->model('SiswaModel')->getSiswaWithRelationId($id);
+        $history = $this->model('TransaksiModel')->getTransaksiById($id);
+
+        $pdf = new \FPDF('P', 'mm', 'A4');
+        $pdf->AddPage();
+        
+        // Header
+        $pdf->SetFont('Arial', 'B', 16);
+        $pdf->Cell(190, 10, 'BUKTI PEMBAYARAN SPP', 0, 1, 'C');
+        $pdf->Ln(5);
+        
+        // Data Siswa
+        $pdf->SetFont('Arial', '', 12);
+        if ($siswa) {
+            $pdf->Cell(40, 10, 'Nama Siswa', 0, 0);
+            $pdf->Cell(150, 10, ': ' . $siswa['nama'], 0, 1);
+            $pdf->Cell(40, 10, 'NISN', 0, 0);
+            $pdf->Cell(150, 10, ': ' . $siswa['nisn'], 0, 1);
+            $pdf->Cell(40, 10, 'Kelas', 0, 0);
+            $pdf->Cell(150, 10, ': ' . $siswa['nama_kelas'], 0, 1);
+        }
+        $pdf->Ln(10);
+        
+        // Table Header
+        $pdf->SetFont('Arial', 'B', 12);
+        $pdf->Cell(15, 10, 'No', 1, 0, 'C');
+        $pdf->Cell(40, 10, 'Bulan', 1, 0, 'C');
+        $pdf->Cell(30, 10, 'Tahun', 1, 0, 'C');
+        $pdf->Cell(50, 10, 'Tanggal', 1, 0, 'C');
+        $pdf->Cell(50, 10, 'Nominal (Rp)', 1, 1, 'C');
+        
+        // Table Data
+        $pdf->SetFont('Arial', '', 12);
+        if (empty($history)) {
+            $pdf->Cell(185, 10, 'Belum ada data pembayaran.', 1, 1, 'C');
+        } else {
+            $no = 1;
+            $total = 0;
+            foreach ($history as $h) {
+                // Konversi angka bulan ke string manual
+                $arrBulan = ['1'=>'Januari', '2'=>'Februari', '3'=>'Maret', '4'=>'April', '5'=>'Mei', '6'=>'Juni', '7'=>'Juli', '8'=>'Agustus', '9'=>'September', '10'=>'Oktober', '11'=>'November', '12'=>'Desember'];
+                $blnStr = isset($arrBulan[$h['bulan_dibayar']]) ? $arrBulan[$h['bulan_dibayar']] : $h['bulan_dibayar'];
+                
+                $pdf->Cell(15, 10, $no++, 1, 0, 'C');
+                $pdf->Cell(40, 10, $blnStr, 1, 0, 'C');
+                $pdf->Cell(30, 10, $h['tahun_dibayar'], 1, 0, 'C');
+                $pdf->Cell(50, 10, date('d-m-Y', strtotime($h['tanggal_bayar'])), 1, 0, 'C');
+                $pdf->Cell(50, 10, number_format($h['nominal'], 0, ',', '.'), 1, 1, 'R');
+                $total += $h['nominal'];
+            }
+            // Row Total
+            $pdf->SetFont('Arial', 'B', 12);
+            $pdf->Cell(135, 10, 'TOTAL DIBAYARKAN', 1, 0, 'C');
+            $pdf->Cell(50, 10, 'Rp ' . number_format($total, 0, ',', '.'), 1, 1, 'R');
+        }
+
+        // Tampilkan/Download PDF
+        $pdf->Output('I', 'Struk_SPP_' . ($siswa['nisn'] ?? 'Siswa') . '.pdf');
+    }
 }

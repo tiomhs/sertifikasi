@@ -1,5 +1,5 @@
 <div class="container">
-    <?php Flasher::flash(); ?>
+    <?php \App\Core\Flasher::flash(); ?>
     <h4 class="mt-5">
         Manajemen Kelas
     </h4>

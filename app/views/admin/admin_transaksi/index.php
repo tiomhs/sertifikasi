@@ -36,11 +36,14 @@
                                 <td><?= $siswa['tahun_ajaran']; ?></td>
                                 <td>
                                     <div class="row">
-                                        <div class="col-6">
-                                        <a href="<?= BASEURL ?>/admin_transaksi/history/<?= $siswa['id']; ?>" class="btn btn-info">History Pembayaran</a>
+                                        <div class="col-4">
+                                            <a href="<?= BASEURL ?>/admin_transaksi/history/<?= $siswa['id']; ?>" class="btn btn-info btn-sm btn-block">History</a>
                                         </div>
-                                        <div class="col-6">
-                                        <a href="<?= BASEURL ?>/admin_transaksi/add/<?= $siswa['id']; ?>" class="btn btn-primary">Bayar Spp</a>
+                                        <div class="col-4">
+                                            <a href="<?= BASEURL ?>/admin_transaksi/add/<?= $siswa['id']; ?>" class="btn btn-primary btn-sm btn-block">Bayar</a>
+                                        </div>
+                                        <div class="col-4">
+                                            <a href="<?= BASEURL ?>/admin_transaksi/cetak/<?= $siswa['id']; ?>" class="btn btn-danger btn-sm btn-block" target="_blank">PDF</a>
                                         </div>
                                     </div>
                                     

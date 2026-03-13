@@ -50,7 +50,7 @@ class Login extends Controller {
             }
         } else {
             Flasher::setFlash('Username Atau Password', 'Salah', 'danger');
-            redirect("");
+            redirect("/login");
         }
     }
 }

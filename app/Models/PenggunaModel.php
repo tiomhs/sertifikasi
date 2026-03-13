@@ -13,12 +13,19 @@ class PenggunaModel {
         $this->db = Database::getInstance();
     }
 
-    public function login($data){
-        $query = "SELECT * FROM pengguna WHERE username=:username AND password=:password";
+    public function getPenggunaByUsername($username){
+        $query = "SELECT * FROM pengguna WHERE username=:username";
         $this->db->query($query);
-        $this->db->bind('username', $data['username']);
-        $this->db->bind('password', $data['password']);
+        $this->db->bind('username', $username);
         return $this->db->singleSet();
+    }
+
+    public function login($data){
+        $user = $this->getPenggunaByUsername($data['username']);
+        if ($user && password_verify($data['password'], $user['password'])) {
+            return $user;
+        }
+        return false;
     }
 
     public function getAllPengguna(){
@@ -31,7 +38,11 @@ class PenggunaModel {
         $query = "INSERT INTO pengguna VALUES(null, :username, :password, :role)";
         $this->db->query($query);
         $this->db->bind('username', $data['username']);
-        $this->db->bind('password', $data['password']);
+        
+        // Hashing password menggunakan Bcrypt
+        $password_hash = password_hash($data['password'], PASSWORD_DEFAULT);
+        $this->db->bind('password', $password_hash);
+        
         $this->db->bind('role', $data['role']);
         $this->db->execute();
         return $this->db->rowCount();
@@ -55,7 +66,11 @@ class PenggunaModel {
         $query = "UPDATE pengguna SET username=:username, password=:password, role=:role WHERE id=:id";
         $this->db->query($query);
         $this->db->bind('username', $data['username']);
-        $this->db->bind('password', $data['password']);
+        
+        // Hashing password menggunakan Bcrypt
+        $password_hash = password_hash($data['password'], PASSWORD_DEFAULT);
+        $this->db->bind('password', $password_hash);
+        
         $this->db->bind('role', $data['role']);
         $this->db->bind('id', $data['id']);
         $this->db->execute();

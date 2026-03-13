@@ -159,9 +159,14 @@ class AdminTransaksi extends Controller {
             $no = 1;
             $total = 0;
             foreach ($history as $h) {
-                // Konversi angka bulan ke string manual
-                $arrBulan = ['1'=>'Januari', '2'=>'Februari', '3'=>'Maret', '4'=>'April', '5'=>'Mei', '6'=>'Juni', '7'=>'Juli', '8'=>'Agustus', '9'=>'September', '10'=>'Oktober', '11'=>'November', '12'=>'Desember'];
-                $blnStr = isset($arrBulan[$h['bulan_dibayar']]) ? $arrBulan[$h['bulan_dibayar']] : $h['bulan_dibayar'];
+                // Penggunaan Array secara eksplisit untuk mapping nama bulan
+                $listBulan = [
+                    '1' => 'Januari', '2' => 'Februari', '3' => 'Maret', '4' => 'April',
+                    '5' => 'Mei', '6' => 'Juni', '7' => 'Juli', '8' => 'Agustus',
+                    '9' => 'September', '10' => 'Oktober', '11' => 'November', '12' => 'Desember'
+                ];
+                
+                $blnStr = isset($listBulan[$h['bulan_dibayar']]) ? $listBulan[$h['bulan_dibayar']] : $h['bulan_dibayar'];
                 
                 $pdf->Cell(15, 10, $no++, 1, 0, 'C');
                 $pdf->Cell(40, 10, $blnStr, 1, 0, 'C');

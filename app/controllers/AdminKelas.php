@@ -1,73 +1,82 @@
 <?php 
 
-class Admin_kelas extends Controller{
+class AdminKelas extends Controller {
 
-    public function index(){
-        $kelas = $this->model('Kelas_model')->getAllKelas();
+    public function index()
+    {
+        $kelas = $this->model('KelasModel')->getAllKelas();
 
         $data = [
             'judul' => 'Manajemen Kelas',
             'kelas' => $kelas
         ];
 
-        $this->view('templates/header',$data);
+        $this->view('templates/header', $data);
         $this->view('admin/admin_kelas/index', $data);
         $this->view('templates/footer');
     }
 
-    public function tambah(){
+    public function tambah()
+    {
         $data = [
             'judul' => 'Form Tambah Kelas'
         ];
-        $this->view('templates/header',$data);
+        
+        $this->view('templates/header', $data);
         $this->view('admin/admin_kelas/tambah', $data);
         $this->view('templates/footer');
     }
 
-    public function add(){
-        $tambah = $this->model('Kelas_model')->tambahKelas($_POST);
+    public function add()
+    {
+        $tambah = $this->model('KelasModel')->tambahKelas($_POST);
+        
         if ($tambah > 0) {
             Flasher::setFlash('Kelas Berhasil', 'ditambahkan', 'success');
-            redirect("/admin_kelas/index");
-        }else {
+        } else {
             Flasher::setFlash('Kelas Gagal', 'ditambahkan', 'danger');
-            redirect("/admin_kelas/index");
         }
+        
+        redirect("/admin_kelas/index");
     }
 
-    public function edit($id){
-        $edit = $this->model('Kelas_model')->editKelas($id);
+    public function edit(int $id)
+    {
+        $edit = $this->model('KelasModel')->editKelas($id);
 
         $data = [
-            'judul' => 'Form Edit Kelaas',
+            'judul' => 'Form Edit Kelas',
             'kelas' => $edit
         ];
 
-        $this->view('templates/header',$data);
+        $this->view('templates/header', $data);
         $this->view('admin/admin_kelas/edit', $data);
         $this->view('templates/footer');
     }
 
-    public function update(){
-        $update = $this->model('Kelas_model')->updateKelas($_POST);
+    public function update()
+    {
+        $update = $this->model('KelasModel')->updateKelas($_POST);
+        
         if ($update > 0) {
             Flasher::setFlash('Kelas Berhasil', 'diubah', 'success');
-            redirect("/admin_kelas/index");
-        }else {
+        } else {
             Flasher::setFlash('Kelas gagal', 'diubah', 'danger');
-            redirect("/admin_kelas/index");
         }
+        
+        redirect("/admin_kelas/index");
     }
 
-    public function delete($id){
-        $delete = $this->model('Kelas_model')->deleteKelas($id);
+    public function delete(int $id)
+    {
+        $delete = $this->model('KelasModel')->deleteKelas($id);
+        
         if ($delete) {
             Flasher::setFlash('Kelas Berhasil', 'dihapus', 'success');
-            redirect("/admin_kelas/index");
-        }else {
+        } else {
             Flasher::setFlash('Kelas Gagal', 'dihapus', 'danger');
-            redirect("/admin_kelas/index");
         }
+        
+        redirect("/admin_kelas/index");
     }
-
-} 
+}

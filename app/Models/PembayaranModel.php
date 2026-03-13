@@ -1,27 +1,30 @@
 <?php 
 
-class Pembayaran_model {
+class PembayaranModel {
     private $db;
 
     public function __construct()
     {
-        $this->db = new Database;
+        $this->db = Database::getInstance();
     }
 
-    public function getAllPembayaran(){
+    public function getAllPembayaran(): array
+    {
         $query = "SELECT * FROM pembayaran";
         $this->db->query($query);
         return $this->db->resultSet();
     }
 
-    public function getPembayaranById($id){
+    public function getPembayaranById(int $id)
+    {
         $query = "SELECT * FROM pembayaran WHERE id=:id";
         $this->db->query($query);
         $this->db->bind('id', $id);
         return $this->db->singleSet();
     }
 
-    public function tambahPembayaran($data){
+    public function tambahPembayaran(array $data): int
+    {
         $query = "INSERT INTO pembayaran VALUES(null, :tahun_ajaran, :nominal)";
         $this->db->query($query);
         $this->db->bind('tahun_ajaran', $data['tahun_ajaran']);
@@ -30,7 +33,8 @@ class Pembayaran_model {
         return $this->db->rowCount();
     }
 
-    public function ubahPembayaran($data){
+    public function ubahPembayaran(array $data): int
+    {
         $query = "UPDATE pembayaran SET tahun_ajaran=:tahun_ajaran, nominal=:nominal WHERE id=:id";
         $this->db->query($query);
         $this->db->bind('tahun_ajaran', $data['tahun_ajaran']);
@@ -40,7 +44,8 @@ class Pembayaran_model {
         return $this->db->rowCount();
     }
 
-    public function hapusPembayaran($id){
+    public function hapusPembayaran(int $id): int
+    {
         $query = "CALL DeleteDataPembayaran(:id)";
         $this->db->query($query);
         $this->db->bind('id', $id);

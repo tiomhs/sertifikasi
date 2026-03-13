@@ -1,20 +1,22 @@
 <?php 
 
-class Kelas_model{
+class KelasModel {
     private $db;
 
     public function __construct()
     {
-        $this->db = new Database;
+        $this->db = Database::getInstance();
     }
 
-    public function getAllKelas(){
+    public function getAllKelas(): array
+    {
         $query = "SELECT * FROM kelas";
         $this->db->query($query);
         return $this->db->resultSet();
     }
 
-    public function tambahKelas($data){
+    public function tambahKelas(array $data): int
+    {
         $query = "INSERT INTO kelas VALUES(null, :nama, :kompetensi_keahlian)";
         $this->db->query($query);
         $this->db->bind('nama', $data['nama']);
@@ -23,14 +25,16 @@ class Kelas_model{
         return $this->db->rowCount();
     }
 
-    public function editKelas($id){
+    public function editKelas(int $id)
+    {
         $query = "SELECT * FROM kelas WHERE id=:id";
         $this->db->query($query);
         $this->db->bind('id', $id);
         return $this->db->singleSet();
     }
 
-    public function updateKelas($data){
+    public function updateKelas(array $data): int
+    {
         $query = "UPDATE kelas SET nama=:nama, kompetensi_keahlian=:kompetensi_keahlian WHERE id=:id";
         $this->db->query($query);
         $this->db->bind('id', $data['id']);
@@ -40,7 +44,8 @@ class Kelas_model{
         return $this->db->rowCount();
     }
 
-    public function deleteKelas($id){
+    public function deleteKelas(int $id): int
+    {
         $query = "CALL DeleteDataKelas(:id)";
         $this->db->query($query);
         $this->db->bind('id', $id);

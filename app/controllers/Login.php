@@ -1,19 +1,24 @@
 <?php 
 
-class Login extends Controller{
+class Login extends Controller {
 
-    public function index(){
+    public function index()
+    {
         $data = [
             'judul' => 'Login'
         ];
-        $this->view('login/index',$data);
+        
+        $this->view('login/index', $data);
     }
 
-    public function do_login(){
-        $login = $this->model("Pengguna_model")->login($_POST);
-        $siswa = $this->model("Siswa_model")->getIdSiswaBySession($login['id']);
-        $petugas = $this->model("Petugas_model")->getIdPetugasBySession($login['id']);
-        if($login){
+    public function do_login()
+    {
+        $login = $this->model("PenggunaModel")->login($_POST);
+        
+        if ($login) {
+            $siswa = $this->model("SiswaModel")->getIdSiswaBySession($login['id']);
+            $petugas = $this->model("PetugasModel")->getIdPetugasBySession($login['id']);
+            
             switch ($login['role']) {
                 case 0:
                     $_SESSION['login'] = true;
@@ -37,10 +42,9 @@ class Login extends Controller{
                     redirect("/home/index");
                     break;
             }
-        }else{
+        } else {
             Flasher::setFlash('Username Atau Password', 'Salah', 'danger');
             redirect("");
-            
         }
     }
 }

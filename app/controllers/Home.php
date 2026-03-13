@@ -2,8 +2,8 @@
 
 class Home extends Controller{
     public function index(){
-        $transaksi = $this->model('Transaksi_model')->getTransaksiById($_SESSION['id_siswa']);
-        $siswa = $this->model('Siswa_model')->getSiswaById($_SESSION['id_siswa']);
+        $transaksi = $this->model('TransaksiModel')->getTransaksiById($_SESSION['id_siswa']);
+        $siswa = $this->model('SiswaModel')->getSiswaById($_SESSION['id_siswa']);
 
         $data = [
             'judul' => 'Home',

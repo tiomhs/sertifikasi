@@ -1,12 +1,14 @@
 <?php 
 
-class Controller{
-    public function view($view, $data=[]){
-        require_once "../app/views/".$view.".php";
+class Controller {
+    public function view(string $view, array $data = []): void
+    {
+        require_once "../app/Views/" . $view . ".php";
     }
 
-    public function model($model){
-        require_once "../app/models/".$model.".php";
+    public function model(string $model): object
+    {
+        require_once "../app/Models/" . $model . ".php";
         return new $model;
     }
 }

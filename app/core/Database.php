@@ -1,6 +1,6 @@
 <?php 
 
-class Database{
+class Database {
     protected $host = DB_HOST;
     protected $user = DB_USER;
     protected $pass = DB_PASS;
@@ -8,9 +8,14 @@ class Database{
     
     protected $dbh;
     protected $stmt;
-    public function __construct()
+    
+    // Singleton instance
+    private static $instance = null;
+
+    // Make constructor private to prevent instantiation
+    private function __construct()
     {
-        $dsn = "mysql:host=".$this->host.";dbname=".$this->dbname;
+        $dsn = "mysql:host=" . $this->host . ";dbname=" . $this->dbname;
 
         $option = [
             PDO::ATTR_PERSISTENT => true,
@@ -24,12 +29,27 @@ class Database{
         }
     }
 
-    public function query($query){
+    // Method to get the instance (Singleton Pattern)
+    public static function getInstance(): Database
+    {
+        if (self::$instance === null) {
+            self::$instance = new Database();
+        }
+        return self::$instance;
+    }
+
+    // Prevent cloning and unserialization
+    private function __clone() {}
+    public function __wakeup() {}
+
+    public function query(string $query): void
+    {
         $this->stmt = $this->dbh->prepare($query);
     }
 
-    public function bind($param, $value, $type=null){
-        if(is_null($type)){
+    public function bind(string $param, $value, ?int $type = null): void
+    {
+        if (is_null($type)) {
             switch (true) {
                 case is_null($value):
                     $type = PDO::PARAM_NULL;
@@ -49,21 +69,25 @@ class Database{
         $this->stmt->bindValue($param, $value, $type);
     }
 
-    public function execute(){
-        $this->stmt->execute();
+    public function execute(): bool
+    {
+        return $this->stmt->execute();
     }
 
-    public function resultSet(){
+    public function resultSet(): array
+    {
         $this->execute();
         return $this->stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-    public function singleSet(){
+
+    public function singleSet(): mixed
+    {
         $this->execute();
         return $this->stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function rowCount(){
+    public function rowCount(): int
+    {
         return $this->stmt->rowCount();
     }
-
-}
+}

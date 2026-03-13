@@ -1,11 +1,11 @@
 <?php 
 
-class Pengguna_model{
+class PenggunaModel {
     protected $db ;
 
     public function __construct()
     {
-        $this->db = new Database;
+        $this->db = Database::getInstance();
     }
 
     public function login($data){

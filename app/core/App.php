@@ -1,6 +1,6 @@
 <?php 
 
-class App{
+class App {
 
     private $controller = 'Home';
     private $method = 'index';
@@ -11,26 +11,31 @@ class App{
         $url = $this->parseURL();
         
         // controller
-        if($url == NULL){
+        if ($url == NULL) {
             $url = [$this->controller];
         }
 
-        if(file_exists('../app/controllers/'.$url[0].'.php')){
-            $this->controller = $url[0];
+        // Convert snake_case (admin_kelas) from URL to PascalCase (AdminKelas)
+        $controllerName = str_replace(' ', '', ucwords(str_replace('_', ' ', $url[0])));
+
+        if (file_exists('../app/Controllers/' . $controllerName . '.php')) {
+            $this->controller = $controllerName;
             unset($url[0]);
         }
-        require_once "../app/controllers/".$this->controller.".php";
+        
+        require_once "../app/Controllers/" . $this->controller . ".php";
         $this->controller = new $this->controller;
 
         // method
-        if(isset($url[1])){
-            method_exists($this->controller, $url[1]);
-            $this->method = $url[1];
-            unset($url[1]);
+        if (isset($url[1])) {
+            if (method_exists($this->controller, $url[1])) {
+                $this->method = $url[1];
+                unset($url[1]);
+            }
         }
 
         // params
-        if(!empty($url)){
+        if (!empty($url)) {
             $this->params = array_values($url);
         }
 
@@ -39,8 +44,9 @@ class App{
 
     }
 
-    public function parseURL(){
-        if(isset($_GET['url'])){
+    public function parseURL()
+    {
+        if (isset($_GET['url'])) {
             $url = rtrim($_GET['url'], '/');
             $url = filter_var($url, FILTER_SANITIZE_URL);
             $url = explode('/', $url);

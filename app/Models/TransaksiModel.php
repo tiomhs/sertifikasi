@@ -1,11 +1,11 @@
 <?php 
 
-class Transaksi_model{
+class TransaksiModel {
     private $db;
 
     public function __construct()
     {
-        $this->db = new Database;
+        $this->db = Database::getInstance();
     }
 
     public function getTransaksiById($id){

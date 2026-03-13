@@ -1,8 +1,8 @@
 <?php 
 
-class Admin_pengguna extends Controller{
+class AdminPengguna extends Controller{
     public function index(){
-        $pengguna = $this->model('Pengguna_model')->getAllPengguna();
+        $pengguna = $this->model('PenggunaModel')->getAllPengguna();
 
         $data = [
             'judul' => 'Pengguna',
@@ -25,7 +25,7 @@ class Admin_pengguna extends Controller{
     }
 
     public function add(){
-        $tambah = $this->model('Pengguna_model')->tambahPengguna($_POST);
+        $tambah = $this->model('PenggunaModel')->tambahPengguna($_POST);
 
         if($tambah > 0){
             redirect("/admin_pengguna/index");
@@ -36,7 +36,7 @@ class Admin_pengguna extends Controller{
 
     public function edit($id){
 
-        $pengguna = $this->model('Pengguna_model')->getPenggunaById($id);
+        $pengguna = $this->model('PenggunaModel')->getPenggunaById($id);
         $data = [
             'judul' => 'edit',
             'pengguna' => $pengguna
@@ -48,7 +48,7 @@ class Admin_pengguna extends Controller{
     }
 
     public function update(){
-        $update = $this->model('Pengguna_model')->ubahPengguna($_POST);
+        $update = $this->model('PenggunaModel')->ubahPengguna($_POST);
 
         if($update){
             redirect("/admin_pengguna/index");
@@ -58,7 +58,7 @@ class Admin_pengguna extends Controller{
     }
 
     public function delete($id){
-        $hapus = $this->model('Pengguna_model')->hapusPengguna($id);
+        $hapus = $this->model('PenggunaModel')->hapusPengguna($id);
         if($hapus){
             redirect("/admin_pengguna/index");
         }

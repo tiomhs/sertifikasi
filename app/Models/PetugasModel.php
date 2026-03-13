@@ -1,11 +1,11 @@
 <?php 
 
-class Petugas_model{
+class PetugasModel {
     protected $db ;
 
     public function __construct()
     {
-        $this->db = new Database;
+        $this->db = Database::getInstance();
     }
 
     public function getIdPetugasBySession($id_pengguna){

@@ -1,5 +1,10 @@
 <?php 
 
+namespace App\Models;
+
+use App\Core\Database;
+
+
 class KelasModel {
     private $db;
 

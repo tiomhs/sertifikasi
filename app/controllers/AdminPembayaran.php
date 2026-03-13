@@ -1,5 +1,11 @@
 <?php 
 
+namespace App\Controllers;
+
+use App\Core\Controller;
+use App\Core\Flasher;
+
+
 class AdminPembayaran extends Controller {
     public function index()
     {

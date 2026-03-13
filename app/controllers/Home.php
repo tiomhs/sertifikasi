@@ -1,5 +1,11 @@
 <?php 
 
+namespace App\Controllers;
+
+use App\Core\Controller;
+use App\Core\Flasher;
+
+
 class Home extends Controller{
     public function index(){
         $transaksi = $this->model('TransaksiModel')->getTransaksiById($_SESSION['id_siswa']);

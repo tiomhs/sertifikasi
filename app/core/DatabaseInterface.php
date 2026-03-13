@@ -1,5 +1,8 @@
 <?php 
 
+namespace App\Core;
+
+
 interface DatabaseInterface {
     public function query(string $query): void;
     public function bind(string $param, $value, ?int $type = null): void;

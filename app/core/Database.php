@@ -1,5 +1,11 @@
 <?php 
 
+namespace App\Core;
+
+
+use PDO;
+use Exception;
+
 class Database implements DatabaseInterface {
     protected $host = DB_HOST;
     protected $user = DB_USER;
@@ -90,4 +96,4 @@ class Database implements DatabaseInterface {
     {
         return $this->stmt->rowCount();
     }
-}
+}

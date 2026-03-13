@@ -1,5 +1,8 @@
 <?php 
 
+namespace App\Core;
+
+
 class App {
 
     private $controller = 'Home';
@@ -24,7 +27,8 @@ class App {
         }
         
         require_once "../app/Controllers/" . $this->controller . ".php";
-        $this->controller = new $this->controller;
+        $controllerClass = "\\App\\Controllers\\" . $this->controller;
+        $this->controller = new $controllerClass;
 
         // method
         if (isset($url[1])) {

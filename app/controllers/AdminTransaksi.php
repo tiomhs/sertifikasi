@@ -184,4 +184,46 @@ class AdminTransaksi extends Controller {
         // Tampilkan/Download PDF
         $pdf->Output('I', 'Struk_SPP_' . ($siswa['nisn'] ?? 'Siswa') . '.pdf');
     }
+
+    /**
+     * Mengekspor data riwayat pembayaran siswa ke dalam file CSV.
+     * Fasilitas untuk menyimpan data ke dalam media penyimpan (File).
+     * 
+     * @param int $id ID Siswa
+     * @return void
+     */
+    public function exportCsv(int $id)
+    {
+        $siswa = $this->model('SiswaModel')->getSiswaWithRelationId($id);
+        $history = $this->model('TransaksiModel')->getTransaksiById($id);
+
+        $filename = "Export_SPP_" . ($siswa['nisn'] ?? 'Siswa') . "_" . date('Ymd') . ".csv";
+        
+        // Memasukkan header untuk download file
+        header('Content-Type: text/csv');
+        header('Content-Disposition: attachment; filename="' . $filename . '"');
+
+        $output = fopen('php://output', 'w');
+
+        // Menulis header kolom ke CSV
+        fputcsv($output, ['No', 'Nama Siswa', 'NISN', 'Bulan', 'Tahun', 'Tanggal Bayar', 'Nominal']);
+
+        if (!empty($history)) {
+            $no = 1;
+            foreach ($history as $h) {
+                fputcsv($output, [
+                    $no++,
+                    $siswa['nama'],
+                    $siswa['nisn'],
+                    $h['bulan_dibayar'],
+                    $h['tahun_dibayar'],
+                    $h['tanggal_bayar'],
+                    $h['nominal']
+                ]);
+            }
+        }
+
+        fclose($output);
+        exit;
+    }
 }

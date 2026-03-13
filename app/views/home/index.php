@@ -2,11 +2,6 @@
     <h4 class="">
         Selamat Datang👋.. <?= $data['siswa']['nama']; ?>
     </h4>
-    <div class="row mb-4">
-        <div class="col text-center">
-            <video src="<?= BASEURL ?>/video/intro.mp4" autoplay muted height="250" width="auto"></video>
-        </div>
-    </div>
     <div class="row">
         <div class="col">
         <div class="card shadow mb-4">
